@@ -10,7 +10,7 @@ jobs:
         run: |
           set -e
           base="https://github.com/rxca267/rshap-osd/releases/download/v1.0"
-          for f in Rshap-OSD-GSI.z01 Rshap-OSD-GSI.z02 Rshap-OSD-GSI.z03 Rshap-OSD-GSI.z04 Rshap-OSD-GSI.z05 Rshap-OSD-GSI.z06 Rshap-OSD-GSI.zip; do
+          for f in Rshap-OSD-GSI.z01 Rshap-OSD-GSI.z02 Rshap-OSD-GSI.z03 Rshap-OSD-GSI.z04 Rshap-OSD-GSI.z05 Rshap-OSD-GSI.z06 Rshap-OSD-GSI.z07 Rshap-OSD-GSI.zip; do
             curl -L --fail -o "$f" "$base/$f"
           done
           7z x -y Rshap-OSD-GSI.zip
