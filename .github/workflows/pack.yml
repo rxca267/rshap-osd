@@ -13,9 +13,7 @@ jobs:
           for f in Rshap-OSD-GSI.z01 Rshap-OSD-GSI.z02 Rshap-OSD-GSI.z03 Rshap-OSD-GSI.z04 Rshap-OSD-GSI.z05 Rshap-OSD-GSI.z06 Rshap-OSD-GSI.z07 Rshap-OSD-GSI.zip; do
             curl -L --fail -o "$f" "$base/$f"
           done
-          cat Rshap-OSD-GSI.z01 Rshap-OSD-GSI.z02 Rshap-OSD-GSI.z03 Rshap-OSD-GSI.z04 Rshap-OSD-GSI.z05 Rshap-OSD-GSI.z06 Rshap-OSD-GSI.z07 Rshap-OSD-GSI.zip > full.zip
-          zip -FF full.zip --out fixed.zip || true
-          unzip -o fixed.zip
+          7z x -y Rshap-OSD-GSI.zip
           zip -0 Rshap-OSD.zip Rshap-OSD-GSI.img.xz
           ls -lh Rshap-OSD.zip
       - name: Upload whole zip to release
