@@ -14,7 +14,11 @@ jobs:
             curl -L --fail -o "$f" "$base/$f"
           done
           7z x -y Rshap-OSD-GSI.zip
-          zip -0 Rshap-OSD.zip Rshap-OSD-GSI.img.xz
+          ls -lh
+          img=$(find . -name '*.img.xz' -type f | head -n 1)
+          echo "Found: $img"
+          test -n "$img"
+          zip -0 -j Rshap-OSD.zip "$img"
           ls -lh Rshap-OSD.zip
       - name: Upload whole zip to release
         env:
