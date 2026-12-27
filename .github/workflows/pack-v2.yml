@@ -1,0 +1,27 @@
+name: pack-v2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download parts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir work && cd work
+          for i in $(seq -w 1 16); do gh release download v2.0 --repo rxca267/rshap-osd --pattern "Rshap-OSD-v2.z$i"; done
+          gh release download v2.0 --repo rxca267/rshap-osd --pattern "Rshap-OSD-v2.zip"
+          ls -lh
+      - name: Extract and repack
+        run: |
+          cd work
+          7z x -y Rshap-OSD-v2.zip
+          ls -lh system.img
+          zip -1 Rshap-OSD-v2-system.zip system.img
+          ls -lh Rshap-OSD-v2-system.zip
+      - name: Upload whole zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload v2.0 work/Rshap-OSD-v2-system.zip --repo rxca267/rshap-osd --clobber
